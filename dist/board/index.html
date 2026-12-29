@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru" data-lily="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Доска · Дифференциальные уравнения</title>
+<link rel="stylesheet" href="../katex/katex.min.css">
+<link rel="stylesheet" href="../font-kit/fonts.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="sections.css">
+<link rel="stylesheet" href="series-lab.css">
+<link rel="stylesheet" href="formula-board.css">
+<link rel="stylesheet" href="board-ode.css">
+<script src="../katex/katex.min.js" defer></script>
+<script src="math-engine.js" defer></script>
+<script src="lily-plots.js" defer></script>
+<script src="plot.js" defer></script>
+<script src="plane-sections.js" defer></script>
+<script src="solid-sections.js" defer></script>
+<script src="quadrature.js" defer></script>
+<script src="companion.js" defer></script>
+<script src="slice-plane-view.js" defer></script>
+<script src="slice3d.js" defer></script>
+<script src="graph-input.js" defer></script>
+<script src="sections.js" defer></script>
+<script src="board-math.js" defer></script>
+<script src="formula-board.js" defer></script>
+<script src="board-ode.js" defer></script>
+</head>
+<body class="atlas">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true"><defs>
+<symbol id="icon-fb-desk" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="19" text-anchor="middle" fill="currentColor" stroke="none">::</text></symbol>
+<symbol id="icon-fb-grip" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="19" text-anchor="middle" fill="currentColor" stroke="none">::</text></symbol>
+<symbol id="icon-fb-drawer" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="19" text-anchor="middle" fill="currentColor" stroke="none">|]</text></symbol>
+<symbol id="icon-fb-cube" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="14" text-anchor="middle" fill="currentColor" stroke="none">/3/</text></symbol>
+<symbol id="icon-fb-pointer" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="24" text-anchor="middle" fill="currentColor" stroke="none">^</text></symbol>
+<symbol id="icon-fb-hand" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="14" text-anchor="middle" fill="currentColor" stroke="none">&lt;+&gt;</text></symbol>
+<symbol id="icon-fb-undo" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="19" text-anchor="middle" fill="currentColor" stroke="none">&lt;~</text></symbol>
+<symbol id="icon-fb-redo" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="19" text-anchor="middle" fill="currentColor" stroke="none">~&gt;</text></symbol>
+<symbol id="icon-fb-fit" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="14" text-anchor="middle" fill="currentColor" stroke="none">[.]</text></symbol>
+<symbol id="icon-fb-pencil" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="19" text-anchor="middle" fill="currentColor" stroke="none">_/</text></symbol>
+<symbol id="icon-fb-copy" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="19" text-anchor="middle" fill="currentColor" stroke="none">[[</text></symbol>
+<symbol id="icon-fb-function" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="19" text-anchor="middle" fill="currentColor" stroke="none">fx</text></symbol>
+<symbol id="book" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="19" text-anchor="middle" fill="currentColor" stroke="none">//</text></symbol>
+<symbol id="close" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="24" text-anchor="middle" fill="currentColor" stroke="none">x</text></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="24" text-anchor="middle" fill="currentColor" stroke="none">+</text></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="24" text-anchor="middle" fill="currentColor" stroke="none">-</text></symbol>
+<symbol id="home" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="24" text-anchor="middle" fill="currentColor" stroke="none">~</text></symbol>
+</defs></svg>
+<main id="workbench" aria-label="Доска с формулами">
+<button type="button" id="fb-from-graph" aria-label="Открыть доску с формулами" title="Открыть доску с формулами"><svg class="ico" aria-hidden="true"><use href="#icon-fb-desk"/></svg><span>Доска</span></button>
+<div id="editor" hidden>
+  <div id="tools">
+   <div class="fb-sidebar-head"><h2>Формулы</h2><button id="studio-hide" type="button" aria-label="Скрыть формулы" title="Скрыть формулы">[−]</button><button type="button" id="fb-fold" aria-label="Скрыть формулы" title="Скрыть формулы"><svg class="ico" aria-hidden="true"><use href="#icon-fb-drawer"/></svg></button></div>
+   <div class="fb-tip"><svg class="ico" aria-hidden="true"><use href="#icon-fb-grip"/></svg> За метку можно перенести формулу на доску</div>
+   <div class="tool-line"><button id="add-row">＋ Формула</button><button id="from-book" aria-haspopup="dialog" title="Формулы по дифференциальным уравнениям">Таблицы</button><button id="undo">Отмена</button><button id="erase">Очистить</button></div>
+   <div class="choose-example"><select id="example-list" aria-label="Примеры уравнений, полей и областей"></select><button id="view-switch" aria-pressed="true">Сечения</button></div>
+   <div id="scene-label" role="status"></div>
+   <div id="expressions"></div>
+   <div id="sliders"></div>
+<div id="limits-box" hidden>
+ <div class="lab-values"><label for="density">Подынтегральная функция</label><span class="fx"><span id="f-math"></span><input id="density" value="1" maxlength="180" aria-label="Подынтегральная функция" spellcheck="false" autocapitalize="off"></span></div>
+ <div id="methods-action" hidden></div><div id="formula-help"></div>
+ <div class="lab-math" id="conditions"></div>
+ <div id="solve-status" role="status"></div>
+ <div id="ready-bounds" hidden>
+  <div class="cap-row"><h3 id="int-title">Пределы интегрирования</h3><button id="compare" title="Сравнить способы интегрирования">Сравнить</button></div>
+  <div id="transform-equations"></div>
+  <div id="integrals"></div>
+  <div id="result" aria-live="polite"></div>
+  <details id="origin-bounds" open><summary>Откуда берутся пределы</summary><div id="guide"></div></details>
+  <details id="practice-limits"><summary>Свой способ</summary><div id="training"></div></details>
+  <div id="connections"></div>
+ </div>
+</div>
+<div id="companion" hidden></div>
+   <details id="examples"><summary>Примеры и ввод</summary><div id="presets"></div>
+   <p>Для каждого объекта есть своя строка. Условия можно разделить точкой с запятой или переносом строки. В сечении видна общая часть всех заданных областей. Без z кривая лежит в плоскости xy. Окружность с ограничением по z дает цилиндр.</p>
+   <p>В записи работают sin(x), cos(x), ln(x), exp(x), sqrt(x), abs(x), pi и x^2. Для параметров a, b, c, k, p, h, m, n, d, R появляются ползунки. Дробную часть отделяет точка.</p>
+   <p>Стрелки показывают направление поля. На сетке легче заметить общий рисунок, но тонкие области и разрывы можно пропустить.</p>
+   </details>
+   <details id="ranges"><summary>Границы построения</summary>
+    <label>Предел осей ±<input id="extent" type="number" min=".1" max="1000" step="any"></label>
+    <label>t, u от <input id="t0" type="number" step="any"> до <input id="t1" type="number" step="any"></label>
+    <label>v от <input id="v0" type="number" step="any"> до <input id="v1" type="number" step="any"></label>
+    <label>Непрозрачность<input id="opacity" type="range" min=".1" max="1" step=".05"></label>
+   </details>
+  </div>
+  <section id="formula-board" aria-label="Доска с формулами" hidden>
+   <div id="fb-viewport" tabindex="0" aria-label="Карточки и саму доску можно двигать. Масштаб меняется колесиком.">
+    <ink-print data-ink="white" src="bubbles.webp" style="--print:url(bubbles.webp)" aria-hidden="true"><i></i></ink-print>
+    <div id="fb-world"></div>
+    <div id="fb-empty" hidden>Здесь можно собрать формулы из разборов.<br>Двойной щелчок или кнопка ƒx открывают чистую карточку.</div>
+   </div>
+   <div class="fb-bar fb-left" role="group" aria-label="Инструменты доски">
+    <button type="button" id="fb-expand" aria-label="Показать формулы" title="Показать формулы"><svg class="ico" aria-hidden="true"><use href="#icon-fb-drawer"/></svg></button>
+    <button type="button" id="fb-select" aria-label="Перемещать формулы" title="Перемещать формулы"><svg class="ico" aria-hidden="true"><use href="#icon-fb-pointer"/></svg></button>
+    <button type="button" id="fb-pan" aria-label="Двигать доску" title="Двигать доску"><svg class="ico" aria-hidden="true"><use href="#icon-fb-hand"/></svg></button>
+    <button type="button" id="fb-add" aria-label="Добавить формулу на доску" title="Добавить формулу на доску"><svg class="ico" aria-hidden="true"><use href="#icon-fb-function"/></svg></button>
+    <i></i>
+    <button type="button" id="fb-undo" aria-label="Отменить действие на доске" title="Отменить действие на доске"><svg class="ico" aria-hidden="true"><use href="#icon-fb-undo"/></svg></button>
+    <button type="button" id="fb-redo" aria-label="Повторить действие на доске" title="Повторить действие на доске"><svg class="ico" aria-hidden="true"><use href="#icon-fb-redo"/></svg></button>
+   </div>
+   <button id="fb-plot" title="Построить модель по формулам"><svg class="ico" aria-hidden="true"><use href="#icon-fb-cube"/></svg>Представь себе</button>
+   <div class="fb-bar fb-zoom" role="group" aria-label="Масштаб доски">
+    <button type="button" id="fb-minus" aria-label="Уменьшить доску" title="Уменьшить доску"><svg class="ico" aria-hidden="true"><use href="#minus"/></svg></button>
+    <button id="fb-percent" title="Вернуть масштаб 100%" aria-label="Вернуть масштаб 100%">100%</button>
+    <button type="button" id="fb-plus" aria-label="Увеличить доску" title="Увеличить доску"><svg class="ico" aria-hidden="true"><use href="#plus"/></svg></button>
+    <i></i>
+    <button type="button" id="fb-fit" aria-label="Показать все формулы" title="Показать все формулы"><svg class="ico" aria-hidden="true"><use href="#icon-fb-fit"/></svg></button>
+   </div>
+   <div id="fb-status" role="status"></div>
+  </section>
+  <div id="stage">
+   <button id="studio-show" type="button" aria-label="Показать формулы">[+] Формулы</button>
+<div id="sweep" hidden>
+ <div class="controls-head">
+  <select id="compact-system" aria-label="Система координат" hidden><option value="xyz">Декартовы</option><option value="cyl">Цилиндрические</option><option value="sph">Сферические</option></select>
+  <div id="systems"  class="lab-toggle" role="group" aria-label="Система координат"></div>
+  <div id="orders" class="lab-toggle" role="group" aria-label="Порядок интегрирования"></div>
+ </div>
+ <div class="cut-canvas">
+  <canvas id="sweep-2d" aria-label="Сечение области. Положение меняется щелчком по графику или ползунком."></canvas>
+  <canvas id="sweep-3d" aria-label="Вращаемое тело с сечением и отрезком интегрирования" hidden></canvas>
+  <div id="cut-top"><button id="cut-grid" aria-pressed="true" title="Координатная сетка" aria-label="Сетка сечений"><svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><text class="key-ink" x="12" y="12" dy=".33em" font-size="24" text-anchor="middle" fill="currentColor" stroke="none">#</text></svg></button><button id="cut-png" title="Сохранить сечение в PNG">PNG</button></div>
+  <div id="cut-zoom"><button id="cut-plus" aria-label="Приблизить сечение"><svg class="ico"><use href="#plus"/></svg></button><button id="cut-minus" aria-label="Отдалить сечение"><svg class="ico"><use href="#minus"/></svg></button><button id="cut-home" aria-label="Исходный вид сечения"><svg class="ico"><use href="#home"/></svg></button></div>
+ </div>
+ <div id="cut-reading">
+  <div class="live-rows">
+   <button id="animate-cut" aria-label="Запустить движение сечения" title="Запустить движение сечения"><svg aria-hidden="true" viewBox="0 0 24 24"><text class="key-ink" x="12" y="12" dy=".33em" font-size="24" text-anchor="middle" fill="currentColor" stroke="none">&gt;</text></svg></button>
+   <div class="sweep-track" id="outer-track">
+    <div class="track-head"><label for="outer" id="outer-label"></label><output id="outer-val" for="outer"></output></div>
+    <div class="track-range"><button id="outer-min"></button><div class="lab-track"><input type="range" id="outer" min="0" max="1000" step="1" value="500"><div id="cut-ticks"></div></div><button id="outer-max"></button></div>
+   </div>
+   <div class="sweep-track" id="middle-track" hidden>
+    <div class="track-head"><label for="middle" id="middle-label"></label><output id="middle-val" for="middle"></output></div>
+    <div class="track-range"><button id="middle-min"></button><div class="lab-track"><input type="range" id="middle" min="0" max="1000" step="1" value="500"></div><button id="middle-max"></button></div>
+   </div>
+  </div>
+  <div id="readout"><div id="live-rule"></div><div id="live-limits"></div><div id="live-note"></div></div>
+ </div>
+</div>
+   <canvas id="graph" aria-label="График функций и областей" tabindex="0"></canvas>
+   <div id="graph-modes"><button data-dim="2">2D</button><button data-dim="3">3D</button><button data-toggle="pan">Сдвиг</button><button data-toggle="axes">Оси</button><button data-toggle="grid">Сетка</button><button data-toggle="mesh">Каркас</button><button id="save-png" title="Сохранить рисунок в PNG">PNG</button></div>
+   <div id="graph-zoom"><button aria-label="Приблизить график" id="closer"><svg class="ico"><use href="#plus"/></svg></button><button aria-label="Отдалить график" id="farther"><svg class="ico"><use href="#minus"/></svg></button><button aria-label="Исходный вид графика" title="Исходный вид" id="origin"><svg class="ico"><use href="#home"/></svg></button></div>
+   <small id="plot-note"></small>
+  </div>
+ </div>
+</main>
+<dialog id="fb-dialog" aria-labelledby="fb-title">
+ <form id="fb-edit">
+  <header><h2 id="fb-title">Новая формула</h2><button type="button" id="fb-close" aria-label="Закрыть" title="Закрыть"><svg class="ico" aria-hidden="true"><use href="#close"/></svg></button></header>
+  <textarea id="fb-input" rows="2" maxlength="2000" placeholder="y′ = a y" aria-label="Формула на доске" spellcheck="false" required></textarea>
+  <div id="fb-sample"></div>
+  <footer><span>Формула или LaTeX</span><button id="fb-save" type="submit">Добавить</button></footer>
+ </form>
+</dialog>
+<dialog id="compare-methods" aria-labelledby="compare-title">
+ <div class="dialog-head"><h2 id="compare-title">Сравнение способов</h2><button class="square" aria-label="Закрыть сравнение" id="compare-close"><svg class="ico"><use href="#close"/></svg></button></div>
+ <div class="dialog-body"></div>
+</dialog>
+<dialog id="ode-table" aria-labelledby="ode-table-title"><header><h2 id="ode-table-title">Формулы курса</h2><button id="ode-table-close" aria-label="Закрыть"><svg class="ico"><use href="#close"/></svg></button><input id="ode-search" type="search" placeholder="Поиск по теме или формуле" aria-label="Поиск по формулам"></header><div id="ode-list"></div></dialog>
+</body>
+</html>

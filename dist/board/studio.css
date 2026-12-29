@@ -1,0 +1,20 @@
+.atlas.studio:not(.studying,.bank-on){overflow:clip;scrollbar-gutter:auto}
+.atlas.studio #atlas-main{overflow:hidden}
+.studio .sheet-viewport,.studio .bench-head,.studio .fb-tip,.studio #workbench #fb-fold,
+.studio #workbench #tools .fb-grip,#studio-show,#studio-hide{display:none}
+.atlas.studio #workbench{flex:1 1 0;border:0;box-shadow:none}
+.atlas.studio #workbench canvas{touch-action:none}
+.atlas.studio #workbench #editor{display:grid;grid-template:minmax(0,1fr)/clamp(354px,29cqw,466px) minmax(0,1fr)}
+.atlas.studio #workbench #editor #tools{display:block}
+.atlas.studio #workbench #editor #tools .expr{grid-template-columns:20px minmax(0,1fr) 29px 29px}
+.atlas.studio #workbench #tools .expr small{grid-column:2/-1;cursor:default;touch-action:pan-y}
+.atlas.studio #workbench #editor.studio-closed{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.atlas.studio #workbench #editor.studio-closed #tools{display:none}
+.atlas.studio #workbench #editor.studio-closed #studio-show,.studio #studio-hide{display:block;color:var(--cyan);padding:6px 9px}
+#studio-show{position:absolute;left:12px;bottom:35px;z-index:5;border:1px solid var(--line);background:var(--surface)}
+.atlas.studio #workbench #tools .tool-line{top:48px}
+@media(max-width:775px){
+ .atlas.studio #workbench #editor{grid-template:minmax(0,54fr) minmax(0,46fr)/minmax(0,1fr)}
+ .atlas.studio #workbench #editor #stage{grid-row:1;height:auto;min-height:0}
+ .atlas.studio #workbench #editor #tools{grid-row:2;min-height:0}
+}

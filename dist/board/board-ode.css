@@ -1,0 +1,132 @@
+@import url("print.css");
+@import url("studio.css");
+:root[data-lily=acid]{
+ color-scheme:dark;
+ --bg:#080e2b;--surface:#0e1839;--panel:#162452;
+ --line:#334270;--ink:#fff4e7;--muted:#b1bfdf;
+ --pink:#ff893d;--cyan:#82bcff;--lilac:#90a2ff;--sage:#6ce7ee;--gold:#ffd079;--coral:#ff8370;
+ --corner-panel:2px;--corner-control:1px;--shadow:0 16px 50px #0008;
+}
+:root:is([data-lily=acid],[data-palette=cobalt]){
+ --on-accent:var(--bg);--divider:color-mix(in srgb,var(--line) 56%,var(--muted));--soft:color-mix(in srgb,var(--ink) 6%,var(--panel));
+ --aqua:color-mix(in srgb,var(--cyan) 70%,var(--ink));
+ --water:color-mix(in srgb,var(--cyan) 21%,var(--surface));--stream:var(--cyan);--cool:var(--panel);
+ --warn:color-mix(in srgb,var(--coral) 72%,var(--ink));--warn-bg:color-mix(in srgb,var(--coral) 16%,var(--bg));
+ --success-bg:color-mix(in srgb,var(--sage) 14%,var(--bg));--plot-bg:var(--surface);--plot-text:var(--ink);
+ --pic-border:color-mix(in srgb,var(--ink) 19%,transparent);--pic-shade:var(--bg);--bl-base:var(--bg);
+ --bl-fog:var(--surface);--bl-halo:color-mix(in srgb,var(--accent) 14%,var(--bg));
+ --print-white:var(--pink);--print-aqua:var(--cyan);--print-pink:var(--coral);
+ --cycle-7:var(--lilac);--cycle-8:var(--pink);--cycle-9:var(--gold);
+}
+:root[data-lily=acid] #formula-board{--dot:color-mix(in srgb,var(--accent) 20%,transparent)}
+:root[data-lily=acid] #fb-viewport>ink-print{opacity:.32}
+:root[data-lily=acid] .fb-sidebar-head h2::before{
+ content:"✶";font:500 .72em var(--bl-code);color:var(--accent);margin-right:.48em;
+ text-shadow:-1px 0 var(--cyan),1px 0 var(--coral)
+}
+:root[data-lily=acid] #workbench .fb-bar button[aria-pressed=true],
+:root[data-lily=acid] #workbench #stage #graph-modes button[data-dim][aria-pressed=true]{
+ color:var(--on-accent);background:var(--accent);box-shadow:none
+}
+:root[data-lily=acid] #workbench #tools .tool-line button:first-child{--seq:var(--accent)}
+:root[data-lily=acid] #workbench #tools .tool-line button:last-child{--seq:var(--coral)}
+:root[data-lily=acid] #workbench #fb-compose{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+:root[data-lily=acid] #workbench #fb-compose:hover{background:var(--ink);border-color:var(--ink)}
+:root[data-lily=acid] .fb-card{
+ background:color-mix(in srgb,var(--card) 5%,var(--surface));
+ box-shadow:inset 0 2px var(--card),0 8px 24px #0005
+}
+:root[data-lily=acid] .fb-card:is(:hover,:focus-within,.fb-current){
+ box-shadow:inset 0 2px var(--card),0 0 0 2px color-mix(in srgb,var(--card) 27%,transparent),0 0 28px color-mix(in srgb,var(--card) 12%,transparent)
+}
+:root{--corner-panel:4px;--corner-control:2px;--seq:var(--cyan)}
+:root[data-accent=cyan]{--accent:var(--cyan)}
+:root[data-accent=lilac]{--accent:var(--lilac)}
+:root[data-accent=green]{--accent:var(--sage)}
+body.atlas,button,input,select,textarea,.expr textarea,#fb-input,.fb-equation.fb-plain{font-family:var(--bl-code)}
+p{font-family:var(--bl-body)}
+.key-ink{font-family:var(--bl-code);font-weight:600;font-variant-ligatures:none;letter-spacing:0;pointer-events:none;user-select:none}
+#workbench .fb-sidebar-head h2,.dialog-head h2,#fb-dialog h2,#ode-table h2{font:530 1.7rem/1.1 var(--bl-face);letter-spacing:-.004em}
+#workbench .fb-tip{font-size:.875rem;gap:5px;align-items:flex-start;text-wrap:pretty}
+#workbench .fb-tip .ico{flex:none;margin-top:1px}
+#workbench #tools .expr small{font-size:.85rem}
+#workbench #tools .expr textarea{font-size:1.075rem}
+#workbench #tools .expr textarea:focus{background:var(--panel)}
+#workbench #tools .tool-line button{min-height:36px}
+#workbench #tools .tool-line button:nth-child(1){--seq:var(--coral)}
+#workbench #tools .tool-line button:nth-child(2){--seq:var(--cycle-9)}
+#workbench #tools .tool-line button:nth-child(3){--seq:var(--lilac)}
+#workbench #tools .tool-line button:nth-child(4){--seq:var(--pink)}
+#workbench #tools .tool-line button:enabled{
+ background:color-mix(in srgb,var(--seq) 9%,var(--surface));color:var(--seq)
+}
+#workbench #tools .tool-line button:enabled:hover{background:color-mix(in srgb,var(--seq) 22%,var(--surface))}
+#workbench :is(input,select){color:var(--ink)}
+#workbench .track-head{color:var(--cyan)}
+#workbench .lab-track input[type=range]{accent-color:var(--cyan)}
+#workbench #live-limits{color:var(--gold)}
+#workbench .expr textarea:focus{border-color:var(--accent)}
+#workbench select option{background:var(--surface);color:var(--ink)}
+#companion .rule-name:nth-of-type(4n+1){color:var(--cycle-8)}
+#companion .rule-name:nth-of-type(4n+3){color:var(--cyan)}
+#fb-select,#fb-minus,.lab-toggle button:nth-of-type(1){--seq:var(--cycle-7)}
+#fb-add,#fb-fit,#graph-modes button:nth-child(3n){--seq:var(--cycle-9)}
+#fb-undo,#fb-plus,#graph-modes button:nth-child(3n+1){--seq:var(--cycle-6)}
+#fb-redo,.lab-toggle button:nth-of-type(2){--seq:var(--cycle-3)}
+#presets button:nth-child(3n){--seq:var(--lilac)}
+#presets button:nth-child(3n+1){--seq:var(--pink)}
+:where(#tools .expr,.fb-bar,.fb-card,.fb-ghost,.fb-derived,#fb-plot,#fb-status:not(:empty),#cut-top,#cut-zoom,#graph-modes,#graph-zoom,#readout,#conditions,#methods-grid section,.lab-toggle,dialog){border-radius:var(--corner-panel)!important}
+:where(#workbench button:not(#animate-cut),#workbench select,.expr textarea,#fb-input,#fb-save,#workbench input[type=number],#density,#practice-form input,#solve-status,#methods-grid button){border-radius:var(--corner-control)!important}
+#workbench #fb-from-graph{position:absolute;z-index:7;left:50%;bottom:12px;transform:translateX(-50%);box-shadow:var(--shadow);background:var(--surface);height:40px}
+@container bench (min-width:776px){
+ #workbench:has(.slicing:not(.studio-closed)) #fb-from-graph{top:4px;left:clamp(162px,13cqw,223px);transform:none}
+ #workbench:has(.slicing.studio-closed) #fb-from-graph{top:78px;left:50%;bottom:auto}
+}
+#workbench #fb-from-graph:hover{background:var(--soft)}
+#workbench:not([data-pane=editor]) #fb-from-graph{display:none}
+.studio #workbench #tools .fb-grip,.studio #workbench #tools #fb-fold{display:none}
+.studio #tools .fb-sidebar-head{height:48px}
+.studio #workbench #studio-show{bottom:12px}
+.studio #stage #plot-note{bottom:58px;max-width:calc(100% - 96px)}
+.studio #workbench #editor.studio-closed #stage{grid-row:1}
+#fb-world{z-index:1}
+.fb-card .fb-equation .katex{font-size:1.17em}
+#fb-world .fb-card.fb-current{z-index:10000}
+#fb-dialog,#ode-table{max-height:94dvh;overflow:auto}
+#ode-table{width:min(730px,95vw);background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:0;box-shadow:var(--shadow)}
+#ode-table::backdrop{background:#0b04159c;backdrop-filter:blur(3px)}
+#ode-table header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;position:sticky;top:0;background:var(--surface);z-index:2;padding:16px 20px;border-bottom:1px solid var(--line)}
+#ode-table h2,#ode-table h3{margin:0}
+#ode-table h3{font-size:.97rem;font-weight:500}
+#ode-table input{grid-column:1/-1;background:var(--bg);border:1px solid var(--line);width:100%;padding:9px 12px}
+#ode-list{padding:0 20px 16px;min-width:0}
+#ode-list section{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+#ode-list section>div{grid-column:1/-1;overflow:auto;padding:8px 0;color:var(--text-soft)}
+#ode-list button{font-size:.9rem;color:var(--cyan);padding:8px 10px;background:var(--soft)}
+#ode-list button:hover{color:var(--surface);background:var(--cyan)}
+#ode-table-close{padding:7px}
+@container bench (max-width:775px){
+ .atlas.studio #workbench #editor.studio-closed{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+ .studio #workbench #fb-from-graph{top:calc(54% - 51px);left:auto;right:58px;transform:none;width:auto;padding:5px 10px}
+ .studio #workbench:not(:has(.studio-closed)) #fb-from-graph{bottom:auto}
+ .studio #workbench:has(.studio-closed) #fb-from-graph{top:auto;bottom:12px}
+ .studio #workbench #fb-from-graph span{display:inline}
+ .studio #workbench #stage #plot-note{display:none}
+}
+@container bench (max-width:720px){
+ #workbench #tools .tool-line{flex-wrap:nowrap}
+ #workbench #tools .tool-line button{padding:6px 4px;font-size:.84rem}
+ #workbench #tools .expr textarea{font-size:1rem}
+}
+@container bench (max-width:354px){
+ #workbench #tools{padding-inline:8px}
+ #workbench #tools .tool-line button{font-size:.8rem;padding:6px 3px}
+ #workbench #fb-plot{font-size:.82rem;width:10ch}
+ #workbench .fb-bar button{min-width:27px;padding-inline:3px}
+ #workbench #fb-percent{min-width:52px}
+}
+@media(max-height:500px) and (max-width:775px){
+ .atlas.board-on #workbench #editor:not(.fb-folded){grid-template:minmax(0,1fr) / minmax(236px,41%) minmax(0,1fr)}
+ .atlas.board-on #workbench #tools .tool-line{flex-wrap:wrap}
+ #workbench #fb-plot{padding:0 4px;max-width:12ch;white-space:normal;font-size:.78rem}
+}

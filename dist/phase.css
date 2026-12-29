@@ -1,0 +1,71 @@
+.coverSig,.coverMark,.brand>.flare,.chapters .phaseArrow{display:none}
+:root[data-lily=acid]{--bg:#060b21;--base:#05091c;--ink:#fff4df;--accent:#ff7020;--panel:#0b1431}
+:root[data-lily=acid] :is(.lessonHead,.pr-sheet,.paper,.lecture) h1{
+ font-style:normal;font-family:var(--face),sans-serif;font-variation-settings:var(--axes);letter-spacing:var(--spacing);font-weight:var(--bold);
+ font-size:clamp(1.85rem,3.6vw,3.7rem);line-height:1.1;overflow-wrap:anywhere;text-wrap:balance
+}
+:root .lessonStep summary i{color:var(--step);box-shadow:none;background:none}
+:root .lessonStep summary i .flare{width:var(--disc);height:var(--disc)}
+.pr-item i .flare,.pr-side b .flare,.pr-details i .flare{width:1.35em;height:1.35em;display:inline-block;vertical-align:middle}
+.pr-item i .flare{color:var(--green)}
+.pr-details i .flare{color:var(--accent)}
+.appearance .previewArt .artName{font-style:normal;font-family:var(--face);font-variation-settings:var(--axes);font-size:1.1rem}
+.appearance .previewArt{height:94px}
+@media(max-height:760px){.appearance .previewArt{height:68px}.appearance .previewArt .artName{font-size:1rem;bottom:20px}}
+:root[data-lily=acid] .cover{--edge:4vw;background:#05091c;padding:0 var(--edge);grid-template-rows:clamp(64px,9.4vh,104px) auto}
+:root[data-lily=acid] .cover .sky{display:none}
+:root[data-lily=acid] .cover .figure{inset:0;height:100%;width:100%;mask-image:none}
+:root[data-lily=acid] .cover .coverTop{border-bottom:1px solid #405095}
+:root[data-lily=acid] .brand .brandNet{display:none}
+:root[data-lily=acid] #top .brand>.flare{width:clamp(26px,2.6vw,40px);height:auto}
+:root[data-lily=acid] .lessonHead h1 span{color:var(--accent)}
+:root[data-lily=acid] .lecture .lessonHead h1{font-size:clamp(2.2rem,4.15vw,4.4rem)}
+:root[data-lily=acid] #experience{--graph-main:#ff7626;--graph-side:#6693ff}
+:root[data-lily=acid] .modes a[aria-current]{color:#05091c;background:var(--accent);border-color:var(--accent)}
+:root[data-lily=acid] .modes a[aria-current] i{color:inherit}
+:root[data-lily=acid] .brand>.flare{display:block;width:1.82em;height:1.82em;color:var(--accent)}
+:root[data-lily=acid] .cover .brand{font:700 clamp(1.2rem,1.7vw,1.85rem) Inter;letter-spacing:-.05em;text-transform:none;gap:10px}
+:root[data-lily=acid] .cover .tools .icon{border:0;background:none}
+:root[data-lily=acid] .cover .tools .icon[data-act=settings]{font-size:1.43rem}
+:root[data-lily=acid] .coverSig{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:17px;font:600 13px var(--mono);letter-spacing:.12em}
+.coverSig .flare{color:var(--accent);width:16px;height:16px}
+:root[data-lily=acid] .cover .lead{width:56.4vw;margin:3.2vh 0 10vh}
+:root[data-lily=acid] .cover .lead h1{font-style:normal;font-family:var(--face);font-variation-settings:var(--axes);letter-spacing:var(--spacing);font-weight:var(--bold);font-size:min(9.6vw,14.7vh);line-height:.96;text-transform:none;color:var(--ink)}
+:root[data-lily=acid] .cover .lead h1 span{transform:scaleX(var(--stretch,.62));text-shadow:0 0 .15em #060b21;-webkit-text-stroke:0}
+:root[data-lily=acid] .cover .lead h1 span:last-child{color:var(--accent);font-size:1.03em;margin-top:-.04em;text-shadow:0 0 .1em #060b21}
+:root[data-lily=acid] .cover .lead h1 span:after{display:none}
+:root[data-lily=acid] .cover .lead p{margin-top:3.55vh;line-height:1.43;font-size:clamp(.96rem,1.38vw,1.5rem)}
+:root[data-lily=acid] .cover .chapters{width:clamp(317px,32.5vw,660px);margin-top:4.7vh;border-bottom:1px solid #4459ad}
+:root[data-lily=acid] .cover .chapters a{color:var(--ink);font:700 clamp(1.1rem,1.63vw,1.85rem) Inter;letter-spacing:-.038em;text-transform:none;border-top:1px solid #4459ad;gap:21px;padding:0 15px 0 12px;min-height:clamp(37px,6.3vh,76px);width:100%}
+:root[data-lily=acid] .cover .chapters a i{color:#52e6fa;width:1em;display:flex;justify-content:center}
+:root[data-lily=acid] .cover .chapters a .flare{width:1em;height:1em}
+:root[data-lily=acid] .cover .chapters a .phaseArrow{display:block;margin-left:auto;width:.9em}
+:root[data-lily=acid] .cover .chapters a:after{display:none}
+:root[data-lily=acid] .cover .chapters a:is(:hover,:focus-visible),:root[data-lily=acid] .cover .chapters:not(:has(a:is(:hover,:focus-visible))) a:nth-child(2){background:var(--accent);color:var(--base);border-top-color:transparent;transform:none;--cut:var(--accent)}
+:root[data-lily=acid] .cover .chapters a:is(:hover,:focus-visible) i,:root[data-lily=acid] .cover .chapters:not(:has(a:is(:hover,:focus-visible))) a:nth-child(2) i{color:var(--base)}
+:root[data-lily=acid] .cover .chapters a:is(:hover,:focus-visible):after,:root[data-lily=acid] .cover .chapters:not(:has(a:is(:hover,:focus-visible))) a:nth-child(2):after{content:"";display:block;position:absolute;inset:-1px auto 0 100%;opacity:1;width:24px;height:auto;transform:skewX(-10deg);transform-origin:left bottom;background:linear-gradient(90deg,var(--accent) 38%,transparent 38% 53%,var(--accent) 53% 75%,transparent 75% 91%,var(--accent) 91%)}
+:root[data-lily=acid] .cover .caption{bottom:3vh;font-size:.84rem;letter-spacing:.04em}
+:root[data-lily=acid] .coverMark{display:flex;align-items:center;gap:16px;position:absolute;bottom:3.8vh;left:var(--edge);font:600 12px var(--mono);color:#b3c4ff}
+.coverMark i{height:22px;width:116px;background:repeating-linear-gradient(to right,#a1b4ff 0 1px,transparent 1px 3px,#a1b4ff 3px 5px,transparent 5px 6px,#a1b4ff 6px 11px,transparent 11px 14px,#a1b4ff 14px 15px,transparent 15px 17px,#a1b4ff 17px 20px,transparent 20px 25px)}
+@media(max-aspect-ratio:121/100){
+ :root[data-lily=acid] .cover .figure{inset:15% -16% auto auto;width:81%;height:74%;mask-image:linear-gradient(90deg,transparent,#000 29%),linear-gradient(0deg,transparent,#000 14%,#000 85%,transparent);mask-composite:intersect}
+ :root[data-lily=acid] .cover .lead{width:76vw}
+ :root[data-lily=acid] .cover .lead h1{font-size:12vw}
+ :root[data-lily=acid] .cover .chapters a{background:#05091caa}
+}
+@media(max-width:900px){:root[data-lily=acid] .coverSig{display:none}}
+@media(max-width:655px){
+ :root[data-lily=acid] .cover{--edge:5vw;grid-template-rows:62px auto}
+ :root[data-lily=acid] .cover .brand{font-size:clamp(.93rem,4.6vw,1.18rem);gap:6px}
+ :root[data-lily=acid] .cover .tools{gap:1px}
+ :root[data-lily=acid] .cover .tools .icon[data-act=settings]{padding:0 6px;font-size:1.16rem}
+ :root[data-lily=acid] .cover .lead{width:89vw;margin:3.3vh 0 72px;align-self:stretch;justify-content:flex-start}
+ :root[data-lily=acid] .cover .lead h1{font-size:min(15vw,10.2vh)}
+ :root[data-lily=acid] .cover .lead p{font-size:clamp(.79rem,3.4vw,1.04rem);margin-top:2.7vh;text-shadow:1px 1px 5px #05091c}
+ :root[data-lily=acid] .cover .figure{inset:29% 0 auto auto;width:100%;height:39%;mask-image:linear-gradient(0deg,transparent,#000 15%,#000 87%,transparent)}
+ :root[data-lily=acid] .cover .chapters{margin-top:auto;padding-top:17vh;width:min(100%,480px)}
+ :root[data-lily=acid] .cover .chapters a{min-height:clamp(38px,5.65vh,55px);font-size:1.05rem;gap:12px;background:#05091cf0;text-shadow:none}
+ :root[data-lily=acid] .cover .caption{bottom:14px;font-size:.68rem}
+ :root[data-lily=acid] .cover .caption .constants{font-size:.66rem}
+ :root[data-lily=acid] .coverMark{display:none}
+}

@@ -1,0 +1,45 @@
+@media screen {
+ :root[data-lily=dark]{--print-white:#fff9f7;--print-aqua:#79e2e7;--print-pink:#ff99be}
+ :root[data-lily=light]{--print-white:#9a8194;--print-aqua:#1393a0;--print-pink:#d4417b}
+ :is(.margin-space,.book-edge,.quiz-edge,.bk-ornament,ink-print){
+  pointer-events:none;user-select:none;-webkit-user-select:none
+ }
+ ink-print{
+  --dye:var(--print-pink);
+  --wash:linear-gradient(145deg,color-mix(in srgb,var(--dye) 72%,var(--print-white)),var(--dye) 78%);
+  display:none;position:absolute;overflow:hidden;color:var(--dye);text-shadow:none;aspect-ratio:var(--shape,1);
+  mask-image:radial-gradient(ellipse at var(--focus,50% 52%),#000 38%,#000e 55%,#0006 74%,transparent 90%),
+             linear-gradient(to right,transparent,#000 8%,#000 91%,transparent),
+             linear-gradient(to bottom,transparent,#000 10%,#000 91%,transparent);
+  mask-composite:intersect;
+ }
+ ink-print[data-ink=aqua]{--dye:var(--print-aqua)}
+ ink-print[data-ink=white]{--dye:var(--print-white)}
+ ink-print::before,ink-print>i::before,ink-print>i,ink-print[data-letters]::after{
+  content:"";position:absolute;inset:0;display:block
+ }
+ ink-print::before,ink-print>i::before{
+  background:var(--wash);
+  mask-image:var(--print),var(--print);
+  mask-mode:alpha,luminance;mask-repeat:no-repeat;mask-composite:subtract;
+  mask-size:var(--crop,100% 100%);mask-position:var(--at,center)
+ }
+ ink-print[positive]::before,ink-print[positive]>i::before{
+  mask-image:var(--print);mask-mode:luminance;mask-composite:add
+ }
+ /* Only photographic edges have a soft second impression. Keep each
+    text cell in its source row and column, including leading spaces. */
+ ink-print>i{mask-image:radial-gradient(ellipse,transparent 33%,#000 82%);filter:blur(3px);opacity:.4}
+ ink-print[src$="bubbles.webp"]{--shape:736/861}
+ #fb-viewport{container:paper / size}
+ @container paper (min-width:510px) and (min-height:410px){
+  #fb-viewport::before{
+   content:"";position:absolute;inset:0;pointer-events:none;
+   background:radial-gradient(ellipse 77% 39% at 87% 107%,color-mix(in srgb,var(--pink) 21%,transparent),transparent 95%)
+  }
+  #fb-viewport>ink-print{
+   display:block;right:0;bottom:0;width:min(28cqw,38cqh,330px);transform:translate(21%,22%);opacity:.48;pointer-events:none;
+   mask-image:radial-gradient(ellipse at 70% 63%,#000 39%,#000a 66%,transparent 82%);
+  }
+ }
+}

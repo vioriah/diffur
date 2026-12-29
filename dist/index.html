@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru" data-lily="acid" data-accent="pink" data-palette="cobalt"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080e2b">
+<title>Дифференциальные уравнения · Нейрокарта</title>
+<meta name="description" content="Карта дифференциальных уравнений по лекциям и семинарам И. В. Асташовой. Поля направлений, фазовые портреты, разборы задач и доска формул.">
+<link rel="icon" href="atlas-logo.svg">
+<link rel="preload" as="font" type="font/woff2" href="font-kit/handjet.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="font-kit/jetbrains-mono.woff2" crossorigin>
+<link rel="stylesheet" href="font-kit/fonts.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="routes.css">
+<link rel="stylesheet" href="reader-ode.css">
+<link rel="stylesheet" href="lettering.css">
+<script>
+window.ODE=[];
+try{
+ const choice=localStorage.getItem('ode:appearance');
+ const mode=['light','dark','acid'].includes(choice)?choice:'acid';
+ document.documentElement.dataset.lily=mode;
+ document.querySelector('meta[name="theme-color"]').content={acid:'#080e2b',dark:'#0b1020',light:'#fffaf3'}[mode];
+}catch{}
+</script>
+<script src="katex/katex.min.js" defer></script>
+<script src="first.js" defer></script>
+<script src="second.js" defer></script>
+<script src="register.js" defer></script>
+<script src="graphs.js" defer></script>
+<script src="lorenz.js" defer></script>
+<script src="photo-ocr.js" defer></script>
+<script src="academy-books.js" defer></script>
+<script src="reader-ode.js" defer></script>
+<script src="routes.js" defer></script>
+<link rel="stylesheet" href="practice.css"><script src="practice.js" defer></script>
+<link rel="stylesheet" href="acid.css">
+<link rel="stylesheet" href="steps.css">
+<link rel="stylesheet" href="atlas-view.css">
+<link rel="stylesheet" href="appearance.css">
+<link rel="stylesheet" href="lesson-art.css">
+<link rel="stylesheet" href="phase.css">
+<script src="lettering.js" defer></script>
+<script src="cover-art.js" defer></script>
+<script src="inks.js" defer></script>
+<script src="atlas-symbols.js" defer></script>
+<script src="atlas-flow.js" defer></script>
+<script src="atlas-view.js" defer></script>
+<script src="lesson-flowers.js" defer></script>
+<script src="study.js" defer></script>
+<script src="network.js" defer></script>
+<link rel="stylesheet" href="academy.css">
+<script src="academy-lectures.js" defer></script>
+<script src="academy-variants-a.js" defer></script>
+<script src="academy-variants-b.js" defer></script>
+<script src="academy-guide.js" defer></script>
+<script src="academy-diagrams.js" defer></script>
+<script src="academy-examples.js" defer></script>
+<script src="academy.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header id="top" hidden></header>
+<main id="main"></main>
+<iframe id="board" title="Доска формул и редактор графиков" hidden></iframe>
+<dialog id="pop"></dialog>
+
+
+<div role="status" hidden id="msg"></div>
+<noscript>Включите JavaScript для работы с картой и доской.</noscript>
+</body></html>

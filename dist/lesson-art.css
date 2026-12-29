@@ -1,0 +1,66 @@
+/* The live phase portrait and the botanical print occupy a shared margin.
+   Their clipping stays inside this wrapper instead of clipping the text. */
+.lecture .lessonHead{
+ --bleed:calc(clamp(24px,3.5vw,82px) - 2px);
+ --rise:clamp(24px,2.7vw,54px)
+}
+.lecture .lessonHead :is(.eyebrow,h1,p){max-width:65%}
+.lessonPrint{
+ position:absolute;z-index:-1;right:calc(-1 * var(--bleed));top:calc(-1 * var(--rise));
+ width:calc(35% + var(--bleed));height:calc(100% + var(--rise));max-height:355px;
+ pointer-events:none;user-select:none;isolation:isolate;overflow:hidden;container-type:size;
+}
+.inkDefs{position:absolute}
+.lecture .lessonPrint .lessonArt{
+ position:absolute;left:-6%;top:2%;height:96%;width:82%;z-index:0;
+ mask-image:linear-gradient(90deg,transparent 5%,#000 31%,#000 78%,transparent),
+ linear-gradient(0deg,transparent,#000 23%,#000 78%,transparent);mask-composite:intersect
+}
+:root[data-lily] .lecture .lessonPrint .lessonArt{opacity:.9}
+.petalPrint{
+ position:absolute;right:-1%;top:50%;width:65%;height:94%;transform:translateY(-50%);
+ display:flex;align-items:center;justify-content:center;
+}
+.petalPhoto{flex:none;width:100%;aspect-ratio:3/2;background-size:100% 100%;background-repeat:no-repeat;clip-path:inset(1%)}
+.poppy .petalPhoto{width:min(113%,145cqh);background-image:url("flowers/poppy.jpg")}
+.sprig .petalPhoto{width:min(98%,139cqh);background-image:url("flowers/sprig.jpg")}
+.lotus .petalPhoto{width:min(104%,135cqh);background-image:url("flowers/lotus.jpg")}
+.stem .petalPhoto{width:min(76%,72cqh);aspect-ratio:736/981;background-image:url("flowers/stem.jpg")}
+.stem .petalPrint{top:51%;height:100%;mask-image:linear-gradient(0deg,transparent,#000 22%,#000 96%,transparent)}
+.petals .petalPhoto{width:110%;aspect-ratio:2/3;background-image:url("flowers/petals.jpg")}
+.petals .petalPrint{top:49%;width:61%;height:98%;mask-image:radial-gradient(ellipse 72% 60% at 66% 50%,#000 35%,transparent 85%)}
+.lessonPrint .flare{position:absolute;color:var(--green);top:17%;left:51%;width:6%;height:auto;filter:drop-shadow(0 0 6px var(--base))}
+.lessonPrint .flare:last-child{top:74%;left:37%;width:3.8%;color:var(--ink)}
+.lessonPrint.cool .flare{color:var(--accent)}
+.lessonPrint.cool .petalPrint{filter:drop-shadow(0 0 9px #1949ff50)}
+@media(max-width:1090px){
+ .lecture .lessonHead{--bleed:22px}
+ .lecture .lessonHead :is(.eyebrow,h1,p){max-width:66%}
+ .lessonPrint{width:calc(34% + var(--bleed));max-height:290px}
+}
+@media(max-width:720px){
+ .lecture .lessonHead{display:flex;flex-direction:column}
+ .lecture .lessonHead :is(.eyebrow,h1,p){max-width:100%}
+ .lecture .lessonHead .eyebrow{order:-2}
+ .lecture .lessonHead h1{order:-1}
+ .lessonPrint{position:relative;inset:auto;width:100%;height:clamp(120px,35vw,175px);margin:10px 0 0;flex:none}
+ .lecture .lessonPrint .lessonArt{width:69%;left:-3%;top:0;height:100%}
+ .lessonPrint .petalPrint{width:54%;right:1%;mask-image:linear-gradient(0deg,transparent,#000 14%,#000 91%,transparent)}
+ .lessonPrint.petals .petalPrint{mask-image:radial-gradient(ellipse 55% 65%,#000 26%,transparent 85%)}
+ .lessonPrint.stem .petalPhoto{width:min(65%,70cqh)}
+ .lessonPrint.stem .petalPrint{mask-image:linear-gradient(0deg,transparent,#000 18%,#000 95%,transparent)}
+ .lecture .lessonHead p{margin-top:9px}
+}
+@media print{
+ .lecture .lessonHead :is(.eyebrow,h1,p){max-width:100%}
+ .lessonPrint{display:none}
+}
+
+/* Align the sprig with the actual solution used in the Cauchy portrait. */
+.lessonPrint.cauchyFlower .petalPrint{
+ inset:0;width:100%;height:100%;transform:none;display:block;mask-image:none;
+}
+.lessonPrint.cauchyFlower .petalPhoto{
+ position:absolute;left:0;top:0;width:735px;height:490px;aspect-ratio:auto;
+ transform-origin:0 0;visibility:hidden;
+}

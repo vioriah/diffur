@@ -1,0 +1,47 @@
+.lecture .lessonHead:after{pointer-events:none}
+.lecture .eyebrow{display:flex;align-items:baseline;justify-content:flex-start;gap:.3rem 1.1rem;flex-wrap:wrap}
+.lessonSources{display:flex;align-items:center;flex-wrap:wrap;gap:.2rem 1rem;color:var(--dim);font:500 .885rem/1.5 var(--mono)}
+.lecture .lessonSources button{margin:0;font:inherit;border:none;padding:0}
+.lessonSources a,.lecture .lessonSources button{padding-block:.25rem;white-space:nowrap}
+.lessonSources a{padding-left:1rem;border-left:1px solid var(--line)}
+.lessonSources a:hover{color:var(--cyan)}
+.stepHead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .7rem;padding-bottom:.55rem}
+.stepHead h3{padding:0}
+#expandSteps{padding-block:.4rem;font-size:.9rem}
+#lectureSteps{margin-bottom:1.5rem}
+.learn .lessonStep{--step:var(--green);--disc:1.8rem;--gap:.78rem;padding:0}
+.lessonStep:nth-child(2){--step:var(--cyan)}
+.lessonStep:nth-child(3){--step:var(--lilac)}
+.lessonStep:nth-child(4){--step:var(--gold)}
+#lectureSteps summary{
+ display:grid;grid-template-columns:var(--disc) minmax(0,1fr) auto;align-items:center;
+ gap:var(--gap);padding:.8rem .4rem .8rem 0;overflow:visible;list-style:none;
+ font:600 .955rem/1.48 var(--mono);letter-spacing:-.02em;color:var(--step)
+}
+#lectureSteps summary::-webkit-details-marker{display:none}
+#lectureSteps summary:hover span{text-decoration:underline;text-underline-offset:.19em}
+.lessonStep summary i{
+ display:grid;place-items:center;width:var(--disc);aspect-ratio:1;border-radius:50%;
+ background:var(--step);color:var(--base);font:700 .815rem/1 var(--mono);
+ box-shadow:0 0 0 .29rem color-mix(in srgb,var(--step) 8%,transparent)
+}
+.lessonStep summary:after{content:"";width:.44rem;height:.44rem;border-right:.12rem solid;border-bottom:.12rem solid;transform:translateY(-.1rem) rotate(45deg)}
+.lessonStep[open] summary:after{transform:translateY(.1rem) rotate(225deg)}
+.learn .lessonStep p{margin:0 0 1rem calc(var(--disc) + var(--gap));line-height:1.68;scrollbar-width:thin}
+@media(max-width:640px){
+ .lessonSources,#expandSteps{font-size:.81rem}
+ .stepHead h3{font-size:1rem}
+ .learn .lessonStep{--gap:.65rem;--disc:1.65rem}
+ #lectureSteps summary{font-size:.9rem}
+ .learn .lessonStep p{margin-left:0}
+ .lessonStep p .katex{font-size:1.15em}
+}
+@media print{
+ #expandSteps,.lessonSources,.lessonStep summary:after{display:none}
+ .lessonStep::details-content{content-visibility:visible;display:block}
+ .lessonStep{break-inside:avoid}
+ #lectureSteps summary{color:inherit}
+ .lessonStep summary i{background:none;color:inherit;box-shadow:none}
+ .lecture .lessonStep p{overflow:visible}
+ .topic .studyLayout,.topic .lessonCols{display:block}
+}
